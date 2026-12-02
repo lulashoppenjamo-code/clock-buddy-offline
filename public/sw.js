@@ -1,7 +1,7 @@
 
 // Service Worker offline-first para Reloj Checador Lula Shop.
 // Aumentar VERSION cuando se publique una nueva versión.
-const VERSION = "v8";
+const VERSION = "v9";
 
 const SHELL_CACHE = `checador-shell-${VERSION}`;
 const ASSET_CACHE = `checador-assets-${VERSION}`;
@@ -184,17 +184,17 @@ self.addEventListener("fetch", (event) => {
   if (url.pathname.startsWith("/api/")) return;
 
   // NAVEGACIONES:
-  // Primero caché local. Internet solo si no existe copia.
+  // Primero Internet; copia local si no hay conexión.
   if (request.mode === "navigate") {
     event.respondWith(
       (async () => {
+        // Con Internet se usa la versión publicada más reciente;
+        // sin Internet (o si tarda) se usa la copia guardada.
         const cached = await matchFromCaches(
           "checador-shell-",
           request,
           url.pathname,
         );
-
-        if (cached) return cached;
 
         try {
           const fresh = await fetchWithTimeout(
@@ -213,8 +213,12 @@ self.addEventListener("fetch", (event) => {
             ).catch(() => {});
           }
 
+          if ((!fresh || !fresh.ok) && cached) return cached;
+
           return fresh;
         } catch {
+          if (cached) return cached;
+
           const home = await matchFromCaches(
             "checador-shell-",
             "/",
