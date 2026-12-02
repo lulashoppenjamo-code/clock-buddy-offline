@@ -34,6 +34,7 @@ export type Database = {
           ticket_number: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           addon_product: string
           branch: string
@@ -83,6 +84,7 @@ export type Database = {
           name: string
           owner_id: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           branch: string
@@ -119,6 +121,7 @@ export type Database = {
           photo_before_path: string | null
           task_id: string
         }
+        ComputedFields: never
         Insert: {
           area_id: string
           branch: string
@@ -188,6 +191,7 @@ export type Database = {
           name: string
           owner_id: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           area_id: string
@@ -239,6 +243,7 @@ export type Database = {
           updated_at: string
           whatsapp: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           code: string
@@ -301,6 +306,7 @@ export type Database = {
           updated_at: string
           weekday: number
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -346,6 +352,7 @@ export type Database = {
           pin: string
           weekly_salary: number
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           branch?: string | null
@@ -383,6 +390,7 @@ export type Database = {
           product_id: string | null
           read_at: string | null
         }
+        ComputedFields: never
         Insert: {
           branch?: string | null
           created_at?: string
@@ -426,6 +434,7 @@ export type Database = {
           entity_id: string | null
           id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_employee_id?: string | null
@@ -470,6 +479,7 @@ export type Database = {
           qty_theoretical: number
           value_difference: number | null
         }
+        ComputedFields: never
         Insert: {
           count_id: string
           difference?: number | null
@@ -519,6 +529,7 @@ export type Database = {
           scheduled_for: string | null
           status: Database["public"]["Enums"]["count_status"]
         }
+        ComputedFields: never
         Insert: {
           area?: string | null
           branch: string
@@ -575,6 +586,7 @@ export type Database = {
           transfer_id: string | null
           type: Database["public"]["Enums"]["inventory_movement_type"]
         }
+        ComputedFields: never
         Insert: {
           area?: string | null
           authorized_by?: string | null
@@ -646,6 +658,7 @@ export type Database = {
           quantity: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           branch: string
           id?: string
@@ -683,6 +696,7 @@ export type Database = {
           qty_sent: number
           transfer_id: string
         }
+        ComputedFields: never
         Insert: {
           difference_reason?: string | null
           id?: string
@@ -728,6 +742,7 @@ export type Database = {
           photo_path: string
           transfer_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -770,6 +785,7 @@ export type Database = {
           status: Database["public"]["Enums"]["transfer_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           authorized_by?: string | null
           created_at?: string
@@ -828,6 +844,80 @@ export type Database = {
           },
         ]
       }
+      notification_outbox: {
+        Row: {
+          attempts: number
+          body: string
+          created_at: string
+          event_key: string
+          event_type: string
+          id: string
+          last_error: string | null
+          locked_until: string | null
+          owner_id: string
+          payload: NonNullable<Json>
+          processed_at: string | null
+          title: string
+          url: string
+        }
+        ComputedFields: never
+        Insert: {
+          attempts?: number
+          body: string
+          created_at?: string
+          event_key: string
+          event_type: string
+          id?: string
+          last_error?: string | null
+          locked_until?: string | null
+          owner_id: string
+          payload?: NonNullable<Json>
+          processed_at?: string | null
+          title: string
+          url?: string
+        }
+        Update: {
+          attempts?: number
+          body?: string
+          created_at?: string
+          event_key?: string
+          event_type?: string
+          id?: string
+          last_error?: string | null
+          locked_until?: string | null
+          owner_id?: string
+          payload?: NonNullable<Json>
+          processed_at?: string | null
+          title?: string
+          url?: string
+        }
+        Relationships: []
+      }
+      notification_preferences: {
+        Row: {
+          enabled: boolean
+          event_type: string
+          id: string
+          owner_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          enabled?: boolean
+          event_type: string
+          id?: string
+          owner_id: string
+          updated_at?: string
+        }
+        Update: {
+          enabled?: boolean
+          event_type?: string
+          id?: string
+          owner_id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       perfume_sales: {
         Row: {
           branch: string
@@ -843,6 +933,7 @@ export type Database = {
           ticket_number: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           branch: string
           comment?: string | null
@@ -890,6 +981,7 @@ export type Database = {
           owner_id: string
           slug: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -929,6 +1021,7 @@ export type Database = {
           unit: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           barcode?: string | null
@@ -986,6 +1079,89 @@ export type Database = {
           },
         ]
       }
+      push_deliveries: {
+        Row: {
+          attempts: number
+          created_at: string
+          delivered_at: string | null
+          id: string
+          last_error: string | null
+          outbox_id: string
+          subscription_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          attempts?: number
+          created_at?: string
+          delivered_at?: string | null
+          id?: string
+          last_error?: string | null
+          outbox_id: string
+          subscription_id: string
+        }
+        Update: {
+          attempts?: number
+          created_at?: string
+          delivered_at?: string | null
+          id?: string
+          last_error?: string | null
+          outbox_id?: string
+          subscription_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "push_deliveries_outbox_id_fkey"
+            columns: ["outbox_id"]
+            isOneToOne: false
+            referencedRelation: "notification_outbox"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "push_deliveries_subscription_id_fkey"
+            columns: ["subscription_id"]
+            isOneToOne: false
+            referencedRelation: "push_subscriptions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      push_subscriptions: {
+        Row: {
+          active: boolean
+          auth: string
+          created_at: string
+          device_label: string
+          endpoint: string
+          id: string
+          owner_id: string
+          p256dh: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          auth: string
+          created_at?: string
+          device_label?: string
+          endpoint: string
+          id?: string
+          owner_id: string
+          p256dh: string
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          auth?: string
+          created_at?: string
+          device_label?: string
+          endpoint?: string
+          id?: string
+          owner_id?: string
+          p256dh?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       rest_change_requests: {
         Row: {
           admin_comment: string | null
@@ -1001,6 +1177,7 @@ export type Database = {
           requested_date: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           admin_comment?: string | null
           created_at?: string
@@ -1051,6 +1228,7 @@ export type Database = {
           rest_date: string
           type: string
         }
+        ComputedFields: never
         Insert: {
           branch?: string | null
           created_at?: string
@@ -1094,6 +1272,7 @@ export type Database = {
           owner_id: string
           reason: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -1134,6 +1313,7 @@ export type Database = {
           updated_by: string | null
           weekday: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           employee_id: string
@@ -1177,6 +1357,7 @@ export type Database = {
           start_date: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           contact_name?: string | null
@@ -1220,6 +1401,7 @@ export type Database = {
           report_date: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           branch: string
           comment?: string | null
@@ -1265,6 +1447,7 @@ export type Database = {
           owner_id: string
           phone: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -1300,6 +1483,7 @@ export type Database = {
           stock_morelos: number
           unit: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           category_id: string
@@ -1343,6 +1527,7 @@ export type Database = {
           owner_id: string
           slug: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -1374,6 +1559,7 @@ export type Database = {
           supply_id: string
           type: Database["public"]["Enums"]["supply_movement_type"]
         }
+        ComputedFields: never
         Insert: {
           branch: string
           created_at?: string
@@ -1433,6 +1619,7 @@ export type Database = {
           status: Database["public"]["Enums"]["supply_status"]
           supply_id: string
         }
+        ComputedFields: never
         Insert: {
           branch: string
           client_id: string
@@ -1499,6 +1686,7 @@ export type Database = {
           photo_path: string | null
           type: Database["public"]["Enums"]["entry_type"]
         }
+        ComputedFields: never
         Insert: {
           accuracy?: number | null
           client_id: string
@@ -1547,6 +1735,7 @@ export type Database = {
           owner_id: string
           reason: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -1584,6 +1773,7 @@ export type Database = {
           status: Database["public"]["Enums"]["vacation_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           admin_comment?: string | null
           client_id: string
@@ -1634,6 +1824,7 @@ export type Database = {
           updated_at: string
           week_start: string
         }
+        ComputedFields: never
         Insert: {
           base_amount?: number
           created_at?: string
@@ -1645,7 +1836,7 @@ export type Database = {
           paid?: boolean
           paid_at?: string | null
           paid_by?: string | null
-          total_amount?: number | null
+          total_amount?: never
           updated_at?: string
           week_start: string
         }
@@ -1660,7 +1851,7 @@ export type Database = {
           paid?: boolean
           paid_at?: string | null
           paid_by?: string | null
-          total_amount?: number | null
+          total_amount?: never
           updated_at?: string
           week_start?: string
         }
@@ -1679,7 +1870,41 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      claim_notification_outbox: {
+        Args: { p_batch_size?: number }
+        Returns: {
+          attempts: number
+          body: string
+          created_at: string
+          event_key: string
+          event_type: string
+          id: string
+          last_error: string | null
+          locked_until: string | null
+          owner_id: string
+          payload: NonNullable<Json>
+          processed_at: string | null
+          title: string
+          url: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "notification_outbox"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
+      enqueue_push_notification: {
+        Args: {
+          p_body: string
+          p_event_key: string
+          p_event_type: string
+          p_owner_id: string
+          p_payload?: Json
+          p_title: string
+        }
+        Returns: undefined
+      }
     }
     Enums: {
       addon_sale_status: "pendiente" | "validado" | "rechazado"
