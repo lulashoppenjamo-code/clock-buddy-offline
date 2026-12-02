@@ -1,5 +1,7 @@
 
 import { supabase } from "@/integrations/supabase/client";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { Database } from "@/integrations/supabase/types";
 
 import {
   getPendingEntries,
@@ -244,7 +246,7 @@ export async function syncPending(): Promise<SyncResult> {
               ...mut.payload,
               client_id: mut.payload.client_id ?? mut.id,
               photo_path: photoPath,
-            });
+            } as Database["public"]["Tables"]["addon_sales"]["Insert"]);
 
           if (
             error &&
@@ -261,7 +263,7 @@ export async function syncPending(): Promise<SyncResult> {
           const { error } = await supabase
             .from("shortage_reports")
             .upsert(
-              mut.payload,
+              mut.payload as Database["public"]["Tables"]["shortage_reports"]["Insert"],
               {
                 onConflict: "employee_id,report_date",
               },
@@ -284,7 +286,7 @@ export async function syncPending(): Promise<SyncResult> {
             .insert({
               ...mut.payload,
               client_id: mut.payload.client_id ?? mut.id,
-            });
+            } as Database["public"]["Tables"]["supply_requests"]["Insert"]);
 
           if (
             error &&
@@ -314,8 +316,8 @@ export async function syncPending(): Promise<SyncResult> {
           }
 
           const query = onConflict
-            ? supabase.from(table).upsert(row, { onConflict })
-            : supabase.from(table).insert(row);
+            ? (supabase as SupabaseClient).from(table).upsert(row, { onConflict })
+            : (supabase as SupabaseClient).from(table).insert(row);
 
           const { error } = await query;
 

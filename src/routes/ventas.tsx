@@ -221,7 +221,7 @@ function VentasRoute() {
         ticket_number: ticket.trim(),
         photo_path: `${ownerId}/ventas/${id}.jpg`,
         comment: comment.trim() || null,
-        status: "pendiente",
+        status: "pendiente" as const,
       };
 
       if (!online) {

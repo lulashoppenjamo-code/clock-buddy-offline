@@ -23,7 +23,7 @@ import {
   type Branch,
   type SupplyReason,
 } from "@/lib/supplies";
-import { getCachedEmployees, cacheEmployees } from "@/lib/offline-queue";
+import { getCachedEmployees, cacheEmployees, getCache, setCache, queueMutation } from "@/lib/offline-queue";
 
 export const Route = createFileRoute("/insumos")({
   component: InsumosRoute,
@@ -67,8 +67,9 @@ function InsumosRoute() {
   useEffect(() => {
     let mounted = true;
     (async () => {
+      let saved: string | null = null;
       try {
-        const saved =
+        saved =
           typeof window !== "undefined"
             ? window.localStorage.getItem("checador.ownerId")
             : null;
@@ -214,7 +215,7 @@ function InsumosRoute() {
         quantity: q,
         reason,
         notes: notes || null,
-        status: "pendiente",
+        status: "pendiente" as const,
       };
       if (!navigator.onLine) {
         await queueMutation({ id, kind: "supply_request", payload });
